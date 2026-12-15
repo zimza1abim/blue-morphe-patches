@@ -1,3 +1,10 @@
+## [0.5.10](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.5.9...v0.5.10) (2026-12-15)
+
+### 🚀 Updated App Support
+
+* support Anytype 0.50.6
+
+
 ## [0.5.9](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.5.8...v0.5.9) (2026-12-15)
 
 ### 🔧 Improvements
