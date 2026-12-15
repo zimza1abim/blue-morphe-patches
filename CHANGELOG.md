@@ -1,3 +1,10 @@
+## [0.5.9](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.5.8...v0.5.9) (2026-12-15)
+
+### 🔧 Improvements
+
+* update the mirror's documentation and release setup
+
+
 ## [0.5.8](https://github.com/zimza1abim/kanye-morphe-patches/compare/v0.5.7...v0.5.8) (2026-12-15)
 
 ### 🚀 Updated App Support

@@ -1,6 +1,6 @@
 <div align="center">
 
-# Kanye's Patches
+# Blue's Patches
 
 **Custom fonts for browsers and note apps, plus small fixes for things that get in the way. Patches for use with Morphe.**
 
@@ -9,7 +9,7 @@
 ![Morphe](https://img.shields.io/badge/for%20use%20with-Morphe-7C4DFF)
 ![Apps](https://img.shields.io/badge/apps-10-orange)
 
-<a href="https://morphe.software/add-source?github=zimza1abim/kanye-morphe-patches">
+<a href="https://morphe.software/add-source?github=zimza1abim/blue-morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -18,7 +18,7 @@
 </div>
 
 > [!TIP]
-> **Add to Morphe:** tap the button above, or Sources → **+** → Remote → `github.com/zimza1abim/kanye-morphe-patches`
+> **Add to Morphe:** tap the button above, or Sources → **+** → Remote → `github.com/zimza1abim/blue-morphe-patches`
 >
 > Each `.mpp` on [Releases](../../releases) is built by GitHub Actions from the source in this repository and signed. Morphe checks the signature before installing an update. Development happens elsewhere and is synced here on every release.
 
@@ -199,7 +199,7 @@ Each listed version passed patching and verification. Other versions may fail to
 ## 🩹 Patches
 
 <!-- PATCHES_START -->
-> **[v0.5.8](../../releases/tag/v0.5.8)**&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
+> **[v0.5.9](../../releases/tag/v0.5.9)**&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
 <details>
 <summary>📦 Anytype&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
