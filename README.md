@@ -187,7 +187,7 @@ Each listed version passed patching and verification. Other versions may fail to
 | Joplin | `net.cozic.joplin` | `3.7.11` `3.7.12` `3.7.15` |
 | Notesnook | `com.streetwriters.notesnook` | `3.4.16` `3.4.17` `3.4.18` |
 | OpenBot | `run.openbot.mobile` | `1.4.13` `1.4.14` `1.4.15` |
-| Orca | `dev.orca.app` | `0.0.77` `0.0.78` `0.0.79` |
+| Orca | `dev.orca.app` | `0.0.78` `0.0.79` `0.0.81` |
 | Titanium Browser | `io.github.jqssun.helium` | `159.0.8154.58` `159.0.8154.107` `159.0.8154.112` |
 <!-- VERSIONS_END -->
 
@@ -197,7 +197,7 @@ Each listed version passed patching and verification. Other versions may fail to
 ## 🩹 Patches
 
 <!-- PATCHES_START -->
-> **[v0.5.16](../../releases/tag/v0.5.16)**&nbsp;&nbsp;•&nbsp;&nbsp;21 patches total
+> **[v0.6.0](../../releases/tag/v0.6.0)**&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
 <details>
 <summary>📦 Anytype&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -249,7 +249,7 @@ Each listed version passed patching and verification. Other versions may fail to
 </details>
 
 <details>
-<summary>📦 Brave Browser&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<summary>📦 Brave Browser&nbsp;&nbsp;•&nbsp;&nbsp;9 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -262,8 +262,12 @@ Each listed version passed patching and verification. Other versions may fail to
 | [Brave auto-hide toolbar with accessibility services](#brave-auto-hide-toolbar-with-accessibility-services) | Lets the address bar auto-hide while an accessibility service is on. |  |
 | [Brave custom webpage fonts](#brave-custom-webpage-fonts) | Renders webpages in your chosen font. Icons and emoji keep theirs. Restart the browser after changing. |  |
 | [Brave dark theme colors](#brave-dark-theme-colors) | Adds Settings > Appearance > Dark theme colors: black or custom dark background and accent colors. Android 11 or later. |  |
+| [Brave disable ads](#brave-disable-ads) | Hides the Brave Rewards ads signup popup. |  |
+| [Brave disable telemetry](#brave-disable-telemetry) | Disables usage analytics, crash reports, Brave's P3A telemetry, the daily usage ping and install-referrer attribution. |  |
+| [Brave enable Origin premium](#brave-enable-origin-premium) | Unlocks Brave Origin without a subscription and applies its policies. |  |
 | [Brave font picker in settings](#brave-font-picker-in-settings) | Adds Settings > Appearance > Font. Use a font APK or a TTF, OTF or TTC file. |  |
 | [Brave search engine icons](#brave-search-engine-icons) | Shows site icons for search engines without one, such as Naver and Daum. |  |
+| [Brave stable new tab background](#brave-stable-new-tab-background) | Applies the new tab background crop once and then keeps it fixed. |  |
 
 </details>
 
@@ -318,7 +322,7 @@ Each listed version passed patching and verification. Other versions may fail to
 
 **🎯 Supported versions:**
 
-| 0.0.77 | 0.0.78 | 0.0.79 |
+| 0.0.78 | 0.0.79 | 0.0.81 |
 | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
