@@ -31,7 +31,7 @@
 | 🧩 | **Anytype** | `io.anytype.app` | App-wide custom font |
 | 🌐 | **Bare Browser** | `org.barebrowser` | Custom webpage fonts · Auto-hiding address and bottom bars · Skip welcome screens |
 | 🔐 | **Bitwarden** | `com.x8bit.bitwarden` | Passphrase length · Custom special characters · Passkeys in patched browsers |
-| 🦁 | **Brave Browser** | `com.brave.browser` | Custom webpage fonts · Auto-hiding address bar · Search engine icons · Dark theme colors |
+| 🦁 | **Brave Browser** | `com.brave.browser` | Custom webpage fonts · Auto-hiding address bar · Search engine icons · Dark theme colors · External downloader |
 | 🗒️ | **Joplin** | `net.cozic.joplin` | Flash-free custom font · Blush Pink theme |
 | 📓 | **Notesnook** | `com.streetwriters.notesnook` | App-wide custom font |
 | 🤖 | **OpenBot** | `run.openbot.mobile` | App-wide custom font · System default · Installed fonts |
@@ -102,6 +102,7 @@ Get the original APKs from each app's official GitHub releases.
 | Auto-hiding address bar | Brave · Bare · Titanium | The address bar hides while scrolling **even when an accessibility service that performs gestures is enabled**. Bare hides its bottom bar too. It still stays put on `chrome://` pages, while an input is focused, and on error pages. |
 | Search engine icons | Brave | Shows the site icon in the address bar for search engines that have none, such as **Naver** and **Daum**. The icon is fetched once from the engine's site and kept on the device. |
 | Dark theme colors | Brave | In dark mode, paints Brave's backgrounds, menus and settings cards in black or a chosen dark color, with an optional accent color. Android 11 or later. |
+| External downloader | Brave | Sends downloads to another app from Settings → Downloads. Off until you turn it on. |
 | Skip welcome screens | Bare | Stops the welcome and setup pages from appearing at startup. Existing settings are kept. |
 | No tab-close undo bar | Titanium | Removes the "Closed tab / Undo" bar shown after closing tabs. Closed tabs remain available in **Recent tabs**. |
 
@@ -197,7 +198,7 @@ Each listed version passed patching and verification. Other versions may fail to
 ## 🩹 Patches
 
 <!-- PATCHES_START -->
-> **[v0.6.1](../../releases/tag/v0.6.1)**&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
+> **[v0.7.0](../../releases/tag/v0.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;26 patches total
 <details>
 <summary>📦 Anytype&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -249,7 +250,7 @@ Each listed version passed patching and verification. Other versions may fail to
 </details>
 
 <details>
-<summary>📦 Brave Browser&nbsp;&nbsp;•&nbsp;&nbsp;9 patches</summary>
+<summary>📦 Brave Browser&nbsp;&nbsp;•&nbsp;&nbsp;10 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -265,6 +266,7 @@ Each listed version passed patching and verification. Other versions may fail to
 | [Brave disable ads](#brave-disable-ads) | Hides the Brave Rewards ads signup popup. |  |
 | [Brave disable telemetry](#brave-disable-telemetry) | Disables usage analytics, crash reports, Brave's P3A telemetry, the daily usage ping and install-referrer attribution. |  |
 | [Brave enable Origin premium](#brave-enable-origin-premium) | Unlocks Brave Origin without a subscription and applies its policies. |  |
+| [Brave external downloader](#brave-external-downloader) | Sends downloads to another app. Off until you turn it on in Downloads settings. |  |
 | [Brave font picker in settings](#brave-font-picker-in-settings) | Adds Settings > Appearance > Font. Use a font APK or a TTF, OTF or TTC file. |  |
 | [Brave search engine icons](#brave-search-engine-icons) | Shows site icons for search engines without one, such as Naver and Daum. |  |
 | [Brave stable new tab background](#brave-stable-new-tab-background) | Applies the new tab background crop once and then keeps it fixed. |  |

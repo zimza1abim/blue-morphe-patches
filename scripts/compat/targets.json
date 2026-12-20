@@ -16,7 +16,8 @@
       "Brave disable ads",
       "Brave disable telemetry",
       "Brave enable Origin premium",
-      "Brave stable new tab background"
+      "Brave stable new tab background",
+      "Brave external downloader"
     ]
   },
   "titanium": {

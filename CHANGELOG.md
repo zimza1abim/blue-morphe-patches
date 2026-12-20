@@ -1,3 +1,10 @@
+## [0.7.0](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.6.1...v0.7.0) (2026-12-20)
+
+### ✨ New Features
+
+* add Brave external downloader
+
+
 ## [0.6.1](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.6.0...v0.6.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
