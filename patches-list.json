@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "patches": [
     {
       "name": "Anytype custom font",
@@ -560,6 +560,34 @@
               "minSdk": null,
               "description": null
             },
+            {
+              "version": "1.102.72",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Brave external downloader",
+      "description": "Sends downloads to another app. Off until you turn it on in Downloads settings.",
+      "default": false,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.brave.browser",
+          "name": "Brave Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
             {
               "version": "1.102.72",
               "versionCodes": null,
