@@ -197,7 +197,7 @@ Each listed version passed patching and verification. Other versions may fail to
 ## 🩹 Patches
 
 <!-- PATCHES_START -->
-> **[v0.6.0](../../releases/tag/v0.6.0)**&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
+> **[v0.6.1](../../releases/tag/v0.6.1)**&nbsp;&nbsp;•&nbsp;&nbsp;25 patches total
 <details>
 <summary>📦 Anytype&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>

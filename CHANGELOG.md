@@ -1,3 +1,10 @@
+## [0.6.1](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.6.0...v0.6.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **orca:** repair the font settings screen on 0.0.78–0.0.81
+
+
 ## [0.6.0](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.5.16...v0.6.0) (2026-12-20)
 
 ### ✨ New Features
