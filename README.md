@@ -182,7 +182,7 @@ Each listed version passed patching and verification. Other versions may fail to
 | App | Package | Supported versions |
 |---|---|---|
 | Anytype | `io.anytype.app` | `0.50.4` `0.50.6` `0.50.7` |
-| Bare Browser | `org.barebrowser` | `2.0.9` `2.0.10` `2.1.1` |
+| Bare Browser | `org.barebrowser` | `2.0.10` `2.1.1` `2.2.0` |
 | Bitwarden | `com.x8bit.bitwarden` | `2026.10.1` `2026.11.1` `2026.12.0` |
 | Brave Browser | `com.brave.browser` | `1.101.62` `1.101.63` `1.102.72` |
 | Joplin | `net.cozic.joplin` | `3.7.11` `3.7.12` `3.7.15` |
@@ -198,7 +198,7 @@ Each listed version passed patching and verification. Other versions may fail to
 ## 🩹 Patches
 
 <!-- PATCHES_START -->
-> **[v0.7.0](../../releases/tag/v0.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;26 patches total
+> **[v0.7.1](../../releases/tag/v0.7.1)**&nbsp;&nbsp;•&nbsp;&nbsp;26 patches total
 <details>
 <summary>📦 Anytype&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -220,7 +220,7 @@ Each listed version passed patching and verification. Other versions may fail to
 
 **🎯 Supported versions:**
 
-| 2.0.9 | 2.0.10 | 2.1.1 |
+| 2.0.10 | 2.1.1 | 2.2.0 |
 | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
