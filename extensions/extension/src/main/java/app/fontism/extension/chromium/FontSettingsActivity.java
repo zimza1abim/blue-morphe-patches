@@ -1,4 +1,4 @@
-package app.fontism.extension.brave;
+package app.fontism.extension.chromium;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -49,8 +49,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public final class BraveFontSettingsActivity extends Activity {
+public final class FontSettingsActivity extends Activity {
     private static final int PICK_FONT = 2101;
+    private static final FontPort PORT = FontPort.CURRENT;
     private TextView currentFont;
     private int primaryText;
     private int secondaryText;
@@ -77,7 +78,7 @@ public final class BraveFontSettingsActivity extends Activity {
         accentSurface = dark ? 0xff263451 : 0xffeaf0ff;
         divider = dark ? 0xff3c404a : 0xffdfe3eb;
         super.onCreate(state);
-        setTitle("Font");
+        setTitle(PORT.screenTitle.replace('\n', ' '));
         getWindow().setStatusBarColor(background);
         getWindow().setNavigationBarColor(background);
         if (!dark) getWindow().getDecorView().setSystemUiVisibility(
@@ -103,7 +104,7 @@ public final class BraveFontSettingsActivity extends Activity {
         back.setContentDescription("Back");
         back.setOnClickListener(view -> finish());
         toolbar.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        TextView brand = text("Brave", 15, secondaryText);
+        TextView brand = text(PORT.browser, 15, secondaryText);
         LinearLayout.LayoutParams brandParams = new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         brandParams.setMarginStart(dp(14));
@@ -123,7 +124,7 @@ public final class BraveFontSettingsActivity extends Activity {
         scroll.addView(root, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView title = text("Font", 36, primaryText);
+        TextView title = text(PORT.screenTitle, 36, primaryText);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         title.setGravity(Gravity.START);
         root.addView(title, matchWrap());
@@ -167,9 +168,9 @@ public final class BraveFontSettingsActivity extends Activity {
         addSection(root, "Default");
         LinearLayout sourceCard = rowCard();
         sourceCard.addView(settingRow("↺", "Browser default", "Reset to the default font", view -> {
-            BraveFontStore.useBrowserDefault(this);
+            FontStore.useBrowserDefault(this);
             refresh();
-            Toast.makeText(this, "Default font set. Restart Brave to apply.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Default font set. Restart " + PORT.browser + " to apply.", Toast.LENGTH_LONG).show();
         }), matchWrap());
         root.addView(sourceCard, matchWrap());
 
@@ -179,8 +180,8 @@ public final class BraveFontSettingsActivity extends Activity {
         Button restart = primaryButton("Apply and restart");
         restart.setOnClickListener(view -> {
             restart.setEnabled(false);
-            Toast.makeText(this, "Restarting Brave…", Toast.LENGTH_SHORT).show();
-            startActivity(new Intent(this, BraveRestartActivity.class));
+            Toast.makeText(this, "Restarting " + PORT.browser + "…", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, RestartActivity.class));
         });
         footer.addView(restart, matchWrap());
         page.addView(footer, matchWrap());
@@ -203,18 +204,18 @@ public final class BraveFontSettingsActivity extends Activity {
         button.setEnabled(false);
         button.setAlpha(0.5f);
         new Thread(() -> {
-            List<BraveFontPackageScanner.InstalledFont> fonts =
-                    BraveFontPackageScanner.scan(this);
+            List<FontPackageScanner.InstalledFont> fonts =
+                    FontPackageScanner.scan(this);
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 button.setEnabled(true);
                 button.setAlpha(1f);
                 showInstalledFonts(fonts);
             });
-        }, "Brave-font-scan").start();
+        }, "font-scan").start();
     }
 
-    private void showInstalledFonts(List<BraveFontPackageScanner.InstalledFont> fonts) {
+    private void showInstalledFonts(List<FontPackageScanner.InstalledFont> fonts) {
         if (fonts.isEmpty()) {
             LinearLayout empty = new LinearLayout(this);
             empty.setOrientation(LinearLayout.VERTICAL);
@@ -344,7 +345,7 @@ public final class BraveFontSettingsActivity extends Activity {
         closeParams.bottomMargin = dp(12);
         content.addView(close, closeParams);
         list.setOnItemClickListener((parent, view, index, id) -> {
-            BraveFontPackageScanner.InstalledFont font = adapter.getItem(index);
+            FontPackageScanner.InstalledFont font = adapter.getItem(index);
             int firstVisible = list.getFirstVisiblePosition();
             int top = list.getChildCount() == 0 ? 0
                     : list.getChildAt(0).getTop() - list.getPaddingTop();
@@ -369,7 +370,7 @@ public final class BraveFontSettingsActivity extends Activity {
     }
 
     private void showDetailedPreview(
-            BraveFontPackageScanner.InstalledFont font, Typeface cachedTypeface,
+            FontPackageScanner.InstalledFont font, Typeface cachedTypeface,
             Runnable useFont, Runnable returnToList) {
         int cardColor = softSurface;
 
@@ -490,7 +491,7 @@ public final class BraveFontSettingsActivity extends Activity {
                 }
                 applyPreviewTypeface(samples, loading, loaded);
             });
-        }, "Brave-font-detail-preview").start();
+        }, "font-detail-preview").start();
     }
 
     private void applyPreviewTypeface(TextView[] samples, TextView loading, Typeface typeface) {
@@ -515,7 +516,7 @@ public final class BraveFontSettingsActivity extends Activity {
         return drawable;
     }
 
-    private void importInstalledFont(BraveFontPackageScanner.InstalledFont font) {
+    private void importInstalledFont(FontPackageScanner.InstalledFont font) {
         new Thread(() -> {
             String error = null;
             try {
@@ -524,7 +525,7 @@ public final class BraveFontSettingsActivity extends Activity {
                 error = exception.getMessage();
             }
             showImportResult(error);
-        }, "Brave-font-import").start();
+        }, "font-import").start();
     }
 
     @Override
@@ -536,19 +537,19 @@ public final class BraveFontSettingsActivity extends Activity {
         new Thread(() -> {
             String error = null;
             try {
-                BraveFontStore.importFont(this, uri);
+                FontStore.importFont(this, uri);
             } catch (IOException | SecurityException exception) {
                 error = exception.getMessage();
             }
             showImportResult(error);
-        }, "Brave-font-file-import").start();
+        }, "font-file-import").start();
     }
 
     private void showImportResult(String error) {
         runOnUiThread(() -> {
             if (error == null) {
                 refresh();
-                Toast.makeText(this, "Font saved. Restart Brave to apply.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Font saved. Restart " + PORT.browser + " to apply.", Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(this, error, Toast.LENGTH_LONG).show();
             }
@@ -556,11 +557,11 @@ public final class BraveFontSettingsActivity extends Activity {
     }
 
     private void refresh() {
-        String source = BraveFontStore.source(this);
+        String source = FontStore.source(this);
         String value;
-        if (BraveFontStore.SOURCE_INTERNAL.equals(source)) {
-            value = BraveFontStore.hasValidInternalFont(this)
-                    ? BraveFontStore.displayName(this)
+        if (FontStore.SOURCE_INTERNAL.equals(source)) {
+            value = FontStore.hasValidInternalFont(this)
+                    ? FontStore.displayName(this)
                     : "No saved font · Browser default";
         } else {
             value = "Browser default";
@@ -570,8 +571,8 @@ public final class BraveFontSettingsActivity extends Activity {
 
     private final class FontPreviewAdapter extends BaseAdapter implements AutoCloseable {
         private static final String SAMPLE = "가나다라마바사  Aa 123";
-        private final List<BraveFontPackageScanner.InstalledFont> fonts;
-        private final List<BraveFontPackageScanner.InstalledFont> allFonts;
+        private final List<FontPackageScanner.InstalledFont> fonts;
+        private final List<FontPackageScanner.InstalledFont> allFonts;
         private final List<String> searchLabels = new ArrayList<>();
         private String query = "";
         private final LruCache<String, Typeface> typefaces = new LruCache<>(12);
@@ -581,10 +582,10 @@ public final class BraveFontSettingsActivity extends Activity {
         private final Handler main = new Handler(Looper.getMainLooper());
         private volatile boolean closed;
 
-        FontPreviewAdapter(List<BraveFontPackageScanner.InstalledFont> fonts) {
+        FontPreviewAdapter(List<FontPackageScanner.InstalledFont> fonts) {
             this.allFonts = new ArrayList<>(fonts);
             this.fonts = new ArrayList<>(fonts);
-            for (BraveFontPackageScanner.InstalledFont font : fonts) {
+            for (FontPackageScanner.InstalledFont font : fonts) {
                 searchLabels.add(normalizeSearch(font.displayLabel()));
             }
         }
@@ -607,7 +608,7 @@ public final class BraveFontSettingsActivity extends Activity {
         }
 
         @Override
-        public BraveFontPackageScanner.InstalledFont getItem(int position) {
+        public FontPackageScanner.InstalledFont getItem(int position) {
             return fonts.get(position);
         }
 
@@ -620,12 +621,12 @@ public final class BraveFontSettingsActivity extends Activity {
         public View getView(int position, View convertView, ViewGroup parent) {
             PreviewRow row;
             if (convertView == null) {
-                LinearLayout container = new LinearLayout(BraveFontSettingsActivity.this);
+                LinearLayout container = new LinearLayout(FontSettingsActivity.this);
                 container.setOrientation(LinearLayout.HORIZONTAL);
                 container.setGravity(Gravity.CENTER_VERTICAL);
                 container.setPadding(dp(16), dp(16), dp(12), dp(16));
 
-                LinearLayout textColumn = new LinearLayout(BraveFontSettingsActivity.this);
+                LinearLayout textColumn = new LinearLayout(FontSettingsActivity.this);
                 textColumn.setOrientation(LinearLayout.VERTICAL);
                 container.addView(textColumn, new LinearLayout.LayoutParams(
                         0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -652,7 +653,7 @@ public final class BraveFontSettingsActivity extends Activity {
                 row = (PreviewRow) convertView.getTag();
             }
 
-            BraveFontPackageScanner.InstalledFont font = getItem(position);
+            FontPackageScanner.InstalledFont font = getItem(position);
             String key = font.previewKey();
             row.key = key;
             row.label.setText(font.displayLabel());
@@ -667,11 +668,11 @@ public final class BraveFontSettingsActivity extends Activity {
             return convertView;
         }
 
-        private void loadPreview(BraveFontPackageScanner.InstalledFont font) {
+        private void loadPreview(FontPackageScanner.InstalledFont font) {
             String key = font.previewKey();
             if (closed || !loading.add(key)) return;
             loader.execute(() -> {
-                Typeface loaded = font.loadPreviewTypeface(BraveFontSettingsActivity.this);
+                Typeface loaded = font.loadPreviewTypeface(FontSettingsActivity.this);
                 main.post(() -> {
                     loading.remove(key);
                     if (closed) return;
@@ -685,7 +686,7 @@ public final class BraveFontSettingsActivity extends Activity {
             });
         }
 
-        Typeface peekTypeface(BraveFontPackageScanner.InstalledFont font) {
+        Typeface peekTypeface(FontPackageScanner.InstalledFont font) {
             return typefaces.get(font.previewKey());
         }
 
@@ -826,7 +827,7 @@ public final class BraveFontSettingsActivity extends Activity {
                 super.onStart();
                 // Dialog.show() calls onStart BEFORE attaching the window. Set the
                 // final bounds here, not in the asynchronously delivered onShow.
-                resizeSheet(this, BraveFontSettingsActivity.this.getWindow().getDecorView(), heightDp);
+                resizeSheet(this, FontSettingsActivity.this.getWindow().getDecorView(), heightDp);
             }
         };
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);

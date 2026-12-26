@@ -1,4 +1,4 @@
-package app.fontism.extension.bare;
+package app.fontism.extension.chromium;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -17,7 +17,7 @@ import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-final class BareFontPackageScanner {
+final class FontPackageScanner {
     private static final String[] KNOWN_FONT_PREFIXES = {
             "com.monotype.android.font.",
             "com.hy.app.FontSettings."
@@ -50,7 +50,7 @@ final class BareFontPackageScanner {
             try (ZipFile apk = new ZipFile(apkPath)) {
                 ZipEntry entry = apk.getEntry(entryName);
                 if (entry == null || entry.isDirectory()) return null;
-                temporary = File.createTempFile("bare-font-preview-", ".font", context.getCacheDir());
+                temporary = File.createTempFile("font-preview-", ".font", context.getCacheDir());
                 try (InputStream input = apk.getInputStream(entry);
                      FileOutputStream output = new FileOutputStream(temporary)) {
                     byte[] buffer = new byte[64 * 1024];
@@ -70,13 +70,13 @@ final class BareFontPackageScanner {
                 ZipEntry entry = apk.getEntry(entryName);
                 if (entry == null || entry.isDirectory()) throw new IOException("Font disappeared from APK");
                 try (InputStream input = apk.getInputStream(entry)) {
-                    BareFontStore.importFont(context, input, label);
+                    FontStore.importFont(context, input, label);
                 }
             }
         }
     }
 
-    private BareFontPackageScanner() {}
+    private FontPackageScanner() {}
 
     static List<InstalledFont> scan(Context context) {
         PackageManager manager = context.getPackageManager();

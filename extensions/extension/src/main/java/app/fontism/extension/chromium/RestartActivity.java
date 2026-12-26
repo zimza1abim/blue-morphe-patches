@@ -1,4 +1,4 @@
-package app.fontism.extension;
+package app.fontism.extension.chromium;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -11,17 +11,17 @@ import android.os.Process;
 
 import java.util.List;
 
-public final class TitaniumRestartActivity extends Activity {
+public final class RestartActivity extends Activity {
     private static final long RESTART_DELAY_MS = 700L;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        terminateOtherTitaniumProcesses();
-        new Handler(Looper.getMainLooper()).postDelayed(this::launchTitanium, RESTART_DELAY_MS);
+        terminateOtherProcesses();
+        new Handler(Looper.getMainLooper()).postDelayed(this::launchBrowser, RESTART_DELAY_MS);
     }
 
-    private void terminateOtherTitaniumProcesses() {
+    private void terminateOtherProcesses() {
         int ownPid = Process.myPid();
         int ownUid = Process.myUid();
         String packageName = getPackageName();
@@ -38,7 +38,7 @@ public final class TitaniumRestartActivity extends Activity {
         }
     }
 
-    private void launchTitanium() {
+    private void launchBrowser() {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         if (launch != null) {
             ComponentName component = launch.getComponent();

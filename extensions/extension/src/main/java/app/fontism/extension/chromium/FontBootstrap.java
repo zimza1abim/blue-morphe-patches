@@ -1,4 +1,4 @@
-package app.fontism.extension;
+package app.fontism.extension.chromium;
 
 import android.app.Application;
 import android.content.pm.ApplicationInfo;
@@ -19,8 +19,9 @@ import java.util.Arrays;
 
 /** Moves the selected font into Chromium before any renderer paints. */
 @SuppressWarnings("unused")
-public final class FontismBootstrap {
-    private static final String TAG = "FontismNative";
+public final class FontBootstrap {
+    private static final FontPort PORT = FontPort.CURRENT;
+    private static final String TAG = PORT.logTag;
     private static final String SIZE_SWITCH = "fontism-font-size";
     private static final String LIGATURE_ASSETS = "fontism_ligature";
     private static final int FONT_DESCRIPTOR_ID = 0x464F4E54; // "FONT"
@@ -30,7 +31,7 @@ public final class FontismBootstrap {
     private static boolean childTransportPrepared;
     private static boolean ligatureExtensionInstalled;
 
-    private FontismBootstrap() {}
+    private FontBootstrap() {}
 
     public static synchronized void beforeChromiumLoad(ApplicationInfo applicationInfo) {
         if (loaded || applicationInfo == null) return;
@@ -240,11 +241,11 @@ public final class FontismBootstrap {
     private static ParcelFileDescriptor openSelectedFont() throws Exception {
         Application application = currentApplication();
         if (application == null) return null;
-        if (!TitaniumFontStore.SOURCE_INTERNAL.equals(TitaniumFontStore.source(application))) {
+        if (!FontStore.SOURCE_INTERNAL.equals(FontStore.source(application))) {
             return null;
         }
-        ParcelFileDescriptor internal = TitaniumFontStore.openInternalFont(application);
-        if (internal == null) Log.w(TAG, "selected Titanium font unavailable; using browser default");
+        ParcelFileDescriptor internal = FontStore.openInternalFont(application);
+        if (internal == null) Log.w(TAG, "selected font unavailable; using browser default");
         return internal;
     }
 
@@ -254,13 +255,13 @@ public final class FontismBootstrap {
      * starts, which is after the native library load this hook precedes.
      */
     private static void installLigatureExtension() {
-        if (ligatureExtensionInstalled) return;
+        if (!PORT.ligatureExtension || ligatureExtensionInstalled) return;
         try {
             Context application = packageContext();
             if (application == null ||
                     !application.getPackageName().equals(Application.getProcessName()) ||
-                    !TitaniumFontStore.SOURCE_INTERNAL.equals(TitaniumFontStore.source(application)) ||
-                    !TitaniumFontStore.hasValidInternalFont(application)) return;
+                    !FontStore.SOURCE_INTERNAL.equals(FontStore.source(application)) ||
+                    !FontStore.hasValidInternalFont(application)) return;
             File directory = new File(application.getFilesDir(), LIGATURE_ASSETS);
             if (!directory.isDirectory() && !directory.mkdirs()) return;
             AssetManager assets = application.getAssets();
@@ -310,7 +311,7 @@ public final class FontismBootstrap {
         // libshadowhook is a DT_NEEDED dependency of the Fontism hook. Loading
         // it from Java would invoke ShadowHook's optional JNI_OnLoad, which
         // expects its Java wrapper class and fails in this native-only patch.
-        System.loadLibrary("fontism_hook_233");
+        System.loadLibrary(PORT.library);
     }
 
     /**

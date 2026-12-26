@@ -1,4 +1,4 @@
-package app.fontism.extension.brave;
+package app.fontism.extension.chromium;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -14,21 +14,20 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-final class BraveFontStore {
-    static final String SOURCE_INTERNAL = "internal";
+/** The selected font, kept in the browser's private storage. */
+public final class FontStore {
+    public static final String SOURCE_INTERNAL = "internal";
     static final String SOURCE_DEFAULT = "default";
 
-    private static final String DIRECTORY = "brave-font";
     private static final String FONT_FILE = "selected-font.bin";
     private static final String TEMP_FILE = "selected-font.tmp";
-    private static final String PREFS = "brave_custom_font";
     private static final String SOURCE = "source";
     private static final String DISPLAY_NAME = "display_name";
     private static final long MAX_FONT_BYTES = 256L * 1024L * 1024L;
 
-    private BraveFontStore() {}
+    private FontStore() {}
 
-    static String source(Context context) {
+    public static String source(Context context) {
         // Older builds defaulted to the removed Fontism app provider.
         String source = preferences(context).getString(SOURCE, SOURCE_DEFAULT);
         return SOURCE_INTERNAL.equals(source) ? SOURCE_INTERNAL : SOURCE_DEFAULT;
@@ -38,11 +37,11 @@ final class BraveFontStore {
         preferences(context).edit().putString(SOURCE, SOURCE_DEFAULT).commit();
     }
 
-    static String displayName(Context context) {
+    public static String displayName(Context context) {
         return preferences(context).getString(DISPLAY_NAME, "Selected font");
     }
 
-    static boolean hasValidInternalFont(Context context) {
+    public static boolean hasValidInternalFont(Context context) {
         return validSfntFile(selectedFile(context));
     }
 
@@ -63,7 +62,7 @@ final class BraveFontStore {
     static void importFont(Context context, InputStream input, String name) throws IOException {
         File directory = fontDirectory(context);
         if (!directory.isDirectory() && !directory.mkdirs()) {
-            throw new IOException("Could not create Brave font storage");
+            throw new IOException("Could not create font storage");
         }
         File destination = selectedFile(context);
         File temporary = new File(directory, TEMP_FILE);
@@ -107,15 +106,15 @@ final class BraveFontStore {
                 .putString(DISPLAY_NAME, name == null || name.isEmpty() ? "Selected font" : name)
                 .putString(SOURCE, SOURCE_INTERNAL)
                 .commit();
-        if (!committed) throw new IOException("Could not save the Brave font selection");
+        if (!committed) throw new IOException("Could not save the font selection");
     }
 
     private static SharedPreferences preferences(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return context.getSharedPreferences(FontPort.CURRENT.preferences, Context.MODE_PRIVATE);
     }
 
     private static File fontDirectory(Context context) {
-        return new File(context.getFilesDir(), DIRECTORY);
+        return new File(context.getFilesDir(), FontPort.CURRENT.directory);
     }
 
     private static File selectedFile(Context context) {
