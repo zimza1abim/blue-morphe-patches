@@ -1,8 +1,8 @@
-package app.template.patches.notesnook.fontswap
+package app.template.patches.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -11,7 +11,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val TEXT_PAINT = "Landroid/text/TextPaint;"
-private const val PRIME = "Lapp/fontism/extension/notesnook/NotesnookFontInjector;->prime(Landroid/graphics/Paint;)V"
 private const val RN_TEXT = "Lcom/facebook/react/views/text/"
 
 // Emoji paints keep the emoji font; the runtime itself is not rewritten.
@@ -33,31 +32,26 @@ private fun Method.textPaintConstructions(): List<Pair<Int, Int>> =
 
 /**
  * Android 10+ refuses to replace the native default typeface (hidden API), so
- * every paint the app creates without a typeface would still draw the system
- * font. Each app-side TextPaint construction gets the selected face right away
- * (only while a custom font is on, and only if no typeface was set).
+ * every paint a React Native app creates without a typeface would still draw the
+ * system font. Each app-side TextPaint construction is passed to [prime], a static
+ * `(Landroid/graphics/Paint;)V` method that sets the selected face when a custom
+ * font is on and the paint has no typeface yet.
  */
-internal val notesnookPaintDefaultHooks = bytecodePatch {
-    extendWith("extensions/extension.mpe")
-    execute {
-        val owners = mutableListOf<String>()
-        classDefForEach { cls ->
-            if (EXCLUDED.none { cls.type.startsWith(it) } && cls.methods.any { it.textPaintConstructions().isNotEmpty() })
-                owners.add(cls.type)
-        }
-        var patched = 0
-        var reactNative = 0
-        owners.forEach { type ->
-            mutableClassDefBy(type).methods.forEach { method ->
-                // Insert from the end so earlier indexes stay valid.
-                method.textPaintConstructions().asReversed().forEach { (index, register) ->
-                    method.addInstruction(index + 1, "invoke-static/range {v$register .. v$register}, $PRIME")
-                    patched++
-                    if (type.startsWith(RN_TEXT)) reactNative++
-                }
+internal fun BytecodePatchContext.primeTextPaints(prime: String) {
+    val owners = mutableListOf<String>()
+    classDefForEach { cls ->
+        if (EXCLUDED.none { cls.type.startsWith(it) } && cls.methods.any { it.textPaintConstructions().isNotEmpty() })
+            owners.add(cls.type)
+    }
+    var reactNative = 0
+    owners.forEach { type ->
+        mutableClassDefBy(type).methods.forEach { method ->
+            // Insert from the end so earlier indexes stay valid.
+            method.textPaintConstructions().asReversed().forEach { (index, register) ->
+                method.addInstruction(index + 1, "invoke-static/range {v$register .. v$register}, $prime")
+                if (type.startsWith(RN_TEXT)) reactNative++
             }
         }
-        if (reactNative == 0) throw PatchException("React Native text paint construction not found; text layout changed")
-        if (patched == 0) throw PatchException("No TextPaint construction sites found")
     }
+    if (reactNative == 0) throw PatchException("React Native text paint construction not found; text layout changed")
 }
