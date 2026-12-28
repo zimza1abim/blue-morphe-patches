@@ -31,7 +31,8 @@
     "patches": [
       "Titanium font picker in settings",
       "Auto-hide toolbar with accessibility services",
-      "Hide tab close undo snackbar"
+      "Hide tab close undo snackbar",
+      "Hide fullscreen exit notice"
     ]
   },
   "joplin": {
