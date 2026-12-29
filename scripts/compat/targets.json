@@ -105,13 +105,18 @@
   },
   "openbot": {
     "label": "OpenBot",
-    "repo": "nightly-labs/openbot",
+    "repo": "openbot-hub/openbot",
     "releaseNamePrefix": "OpenBot for Android ",
     "apkAsset": "^OpenBot-[0-9.]+\\.apk$",
     "sha256Asset": null,
     "locator": null,
     "versionsFile": "openbot/patches/OpenBotCompatibility.kt",
     "adapterPath": "openbot/resources/openbot/adapters/{version}.properties",
+    "adapterBuild": {
+      "script": "openbot/build-bundle.cjs",
+      "installDir": ".",
+      "inputs": ["openbot", "scripts/delta"]
+    },
     "patches": [
       "OpenBot custom font"
     ]
@@ -119,6 +124,7 @@
   "orca": {
     "label": "Orca",
     "repo": "stablyai/orca",
+    "scheduleWeekday": ["Wed", "Sat"],
     "releaseNamePrefix": "Orca Mobile Android ",
     "apkAsset": "^app-release\\.apk$",
     "sha256Asset": "^app-release\\.apk\\.sha256$",
@@ -127,6 +133,11 @@
     "patches": [
       "Orca font and bot pictures"
     ],
-    "adapterPath": "patches/src/main/resources/orca/adapters/{version}.properties"
+    "adapterPath": "patches/src/main/resources/orca/adapters/{version}.properties",
+    "adapterBuild": {
+      "script": "orca/build-bundle.cjs",
+      "installDir": "mobile",
+      "inputs": ["orca", "patches/src/main/kotlin/app/template/patches/orca", "scripts/delta"]
+    }
   }
 }
