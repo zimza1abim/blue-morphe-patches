@@ -1,3 +1,10 @@
+## [0.9.5](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.9.4...v0.9.5) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* support Orca 0.0.90 and Joplin 3.7.16
+
+
 ## [0.9.4](https://github.com/zimza1abim/blue-morphe-patches/compare/v0.9.3...v0.9.4) (2027-01-02)
 
 ### 🚀 Updated App Support

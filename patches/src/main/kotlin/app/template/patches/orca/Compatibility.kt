@@ -9,9 +9,9 @@ import app.morphe.patcher.patch.Compatibility
  * .github/workflows/compat-check.yml appends new versions through a pull request.
  */
 internal val ORCA_VERSIONS = listOf(
-    "0.0.85",
     "0.0.86",
     "0.0.87",
+    "0.0.90",
 )
 
 internal val ORCA_COMPATIBILITY = Compatibility(
